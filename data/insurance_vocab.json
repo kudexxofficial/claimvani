@@ -1,0 +1,48 @@
+{
+  "dialect_mappings": {
+    "aspataal": "hospital",
+    "aspatal": "hospital",
+    "asptaal": "hospital",
+    "beema": "insurance",
+    "bima": "insurance",
+    "beemah": "insurance",
+    "daawa": "claim",
+    "daava": "claim",
+    "klame": "claim",
+    "klam": "claim",
+    "premia": "premium",
+    "premiayam": "premium",
+    "polisi": "policy",
+    "paisa": "amount",
+    "poisa": "amount",
+    "paisaa": "amount",
+    "rupya": "rupees",
+    "rupaiya": "rupees",
+    "nakaarna": "rejection",
+    "reject": "rejection",
+    "riject": "rejection"
+  },
+  "hindi_numbers": {
+    "ek": 1, "do": 2, "teen": 3, "chaar": 4, "paanch": 5,
+    "chhah": 6, "saat": 7, "aath": 8, "nau": 9, "das": 10,
+    "gyaarah": 11, "baarah": 12, "terah": 13, "chaudah": 14, "pandrah": 15,
+    "solah": 16, "satrah": 17, "athaarah": 18, "unees": 19, "bees": 20,
+    "pachees": 25, "tees": 30, "chalees": 40, "pachaas": 50,
+    "saath": 60, "sattar": 70, "assi": 80, "nabbe": 90, "sau": 100,
+    "hazaar": 1000, "lakh": 100000, "lacs": 100000, "crore": 10000000
+  },
+  "insurance_priority_vocab": [
+    "claim", "policy", "premium", "GRO", "grievance", "ombudsman",
+    "pre-existing", "pre existing", "PED", "non-disclosure", "nondisclosure",
+    "moratorium", "waiting period", "cashless", "TPA", "third party administrator",
+    "reimbursement", "rejection", "repudiation", "proportionate deduction",
+    "depreciation", "sum insured", "co-payment", "copay", "deductible",
+    "exclusion", "sub-limit", "sublimit", "IRDAI", "Bima Bharosa",
+    "discharge summary", "hospital bill", "FIR", "surveyor",
+    "Star Health", "HDFC Ergo", "ICICI Lombard", "Bajaj Allianz",
+    "New India Assurance", "National Insurance", "United India", "Oriental Insurance",
+    "SBI General", "Tata AIG", "Niva Bupa", "Max Bupa", "Care Health",
+    "Aditya Birla", "Manipal Cigna", "Cholamandalam", "Reliance General",
+    "Future Generali", "Kotak", "Liberty General", "Iffco Tokio"
+  ]
+}

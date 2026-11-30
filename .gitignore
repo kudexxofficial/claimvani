@@ -1,0 +1,22 @@
+# Environment & secrets (NEVER commit!)
+.env
+.env.local
+.streamlit/secrets.toml
+
+# Virtual environment
+.venv/
+venv/
+env/
+
+# Python caches
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Generated outputs & temp files
+output/
+*.mp3
+*.wav
+*.pdf
+.DS_Store
+Thumbs.db

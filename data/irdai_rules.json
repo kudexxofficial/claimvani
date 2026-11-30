@@ -1,0 +1,70 @@
+[
+  {
+    "rule_id": "moratorium_5year",
+    "rule_name": "5-Year Moratorium on Pre-Existing Disease Rejection",
+    "applicable_when": {
+      "policy_continuous_years_gte": 5,
+      "rejection_reason_contains": ["pre-existing", "PED", "non-disclosure", "pre existing disease", "prior ailment"],
+      "fraud_alleged": false
+    },
+    "irdai_citation": "IRDAI (Protection of Policyholders' Interests) Regulations, 2017 — Regulation 8(3), as amended by IRDAI Health Insurance Master Circular 2024. After 5 continuous years (60 months) of policy without break, no health insurance claim can be rejected on grounds of pre-existing disease or non-disclosure, except in cases of proven fraud.",
+    "argument_template": "The insured has held Policy No. {policy_number} with {insurer_name} continuously since {policy_start_year}, completing {policy_years} years without any break in coverage. As per IRDAI (Protection of Policyholders' Interests) Regulations, 2017, Regulation 8(3), read with the IRDAI Master Circular on Health Insurance 2024, no claim under a health insurance policy can be rejected on the ground of pre-existing disease or non-disclosure after the completion of 5 continuous years (60 months) of coverage, unless proven fraud is established. The rejection citing '{rejection_clause}' is therefore in direct violation of the above regulation. The insured hereby requests immediate reversal of the rejection and full settlement of Claim No. {claim_reference} for the amount of ₹{claim_amount}.",
+    "plain_explanation_hi": "Aapki policy {policy_years} saal se bina break ke chal rahi hai. IRDAI ke niyam ke mutabik, 5 saal ke baad company pre-existing disease bol kar claim reject nahi kar sakti — sirf fraud ke case mein kar sakti hai. Aapka case fraud nahi hai, isliye ye rejection galat hai.",
+    "plain_explanation_ta": "Ungal policy {policy_years} varudam thodarndhu nadandhu varugirathu. IRDAI vidhiyin padhi, 5 varudam thodarndha pin, pre-existing disease endru claim reject seiya mudiyaadhu — fraud case la mattum mudiyum.",
+    "escalation_path": "GRO → IRDAI Bima Bharosa → Insurance Ombudsman"
+  },
+  {
+    "rule_id": "gro_15day_response",
+    "rule_name": "Mandatory 15-Day GRO Response Window",
+    "applicable_when": {
+      "gro_complaint_sent": true,
+      "days_since_gro_complaint_gte": 15,
+      "gro_response_received": false
+    },
+    "irdai_citation": "IRDAI (Protection of Policyholders' Interests) Regulations, 2017 — Regulation 25. The Grievance Redressal Officer (GRO) of the insurer must acknowledge and resolve the complaint within 15 days. If no resolution is provided within 15 days, the policyholder is entitled to escalate to the Insurance Ombudsman under the Insurance Ombudsman Rules, 2017.",
+    "argument_template": "The undersigned filed a formal grievance with the Grievance Redressal Officer of {insurer_name} on {gro_complaint_date} regarding the rejection of Claim No. {claim_reference}. As of {current_date}, {days_elapsed} days have elapsed without any resolution or satisfactory response. As per IRDAI Regulation 25 and the Insurance Ombudsman Rules 2017, the insured is now entitled to escalate this matter to the Insurance Ombudsman, {ombudsman_office}. This complaint is hereby filed seeking reversal of the rejection and settlement of ₹{claim_amount}.",
+    "plain_explanation_hi": "Aapne {days_elapsed} din pehle company ke Grievance Officer ko complaint bheja tha. IRDAI ke niyam ke mutabik unhe 15 din mein jawab dena chahiye tha. Jawab nahi aaya, isliye ab aap Insurance Ombudsman ko complaint kar sakte hain.",
+    "plain_explanation_ta": "Neengal {days_elapsed} naatkalukku munbu Grievance Officer-ku complaint anuppineergal. IRDAI vidhi padhi 15 naatkalil badhil alikka vendum. Badhil varavillai, edhanaale neengal Insurance Ombudsman-ku complaint seiyalaam.",
+    "escalation_path": "Insurance Ombudsman → Consumer Forum (e-Jagriti)"
+  },
+  {
+    "rule_id": "proportionate_deduction",
+    "rule_name": "Proportionate Deduction Beyond Allowed Limits",
+    "applicable_when": {
+      "claim_type": ["motor", "health"],
+      "rejection_reason_contains": ["proportionate deduction", "market value", "depreciation", "sum insured exceeded", "co-payment"]
+    },
+    "irdai_citation": "IRDAI Motor OD Guidelines and Health Insurance Master Circular 2024. Depreciation deductions must follow the prescribed IRDAI depreciation schedule. Any deduction beyond the prescribed schedule or arbitrary reduction of claim amount without transparent calculation is a violation of policyholder rights.",
+    "argument_template": "The insurer has applied a proportionate deduction of ₹{deduction_amount} on Claim No. {claim_reference}, reducing the settlement from ₹{claim_amount} to ₹{settled_amount}. The basis for this deduction — cited as '{rejection_clause}' — has not been transparently explained with reference to the IRDAI-prescribed depreciation schedule or policy terms. The insured requests a detailed, itemized breakdown of the deduction and, if the deduction exceeds IRDAI-prescribed limits, full settlement of the differential amount.",
+    "plain_explanation_hi": "Company ne aapke claim se ₹{deduction_amount} kaat liye hain. IRDAI ke niyam ke mutabik, katauti ek tay schedule ke hisab se honi chahiye. Agar company ne zyada kaata hai ya hisab nahi dikhaya hai, toh ye galat hai.",
+    "plain_explanation_ta": "Company ungal claim-il irundhu ₹{deduction_amount} kazhithu irukkiraargal. IRDAI vidhi padhi, kazhippu oru nirnayikkapatta schedule-in padhi irukka vendum.",
+    "escalation_path": "GRO → Insurance Ombudsman"
+  },
+  {
+    "rule_id": "cashless_denial_network",
+    "rule_name": "Cashless Claim Denial at Network Hospital",
+    "applicable_when": {
+      "hospital_in_network": true,
+      "cashless_denied": true,
+      "rejection_reason_contains": ["cashless not approved", "TPA denied", "authorization denied", "not covered under cashless"]
+    },
+    "irdai_citation": "IRDAI Master Circular on Health Insurance, 2024 — Cashless Settlement Guidelines. If a hospital is listed on the insurer's approved network and the treatment is covered under the policy, the insurer/TPA must process cashless authorization. Arbitrary denial of cashless authorization at a network hospital without valid policy exclusion grounds is a violation.",
+    "argument_template": "The insured was admitted to {hospital_name}, which is listed on {insurer_name}'s approved network hospital list. Despite the treatment being covered under the policy terms, the TPA denied cashless authorization, forcing the insured to pay ₹{claim_amount} out of pocket. As per the IRDAI Master Circular on Health Insurance 2024, cashless claims at network hospitals must be processed unless a specific policy exclusion applies. No valid exclusion has been cited. The insured requests reimbursement of the full amount of ₹{claim_amount}.",
+    "plain_explanation_hi": "Aapka hospital company ki approved list mein hai. Phir bhi cashless deny kar diya gaya. IRDAI ke niyam ke mutabik, agar hospital network mein hai aur treatment policy mein cover hai, toh cashless dena zaroori hai.",
+    "plain_explanation_ta": "Ungal hospital company-yin approved list-il irukkiRathu. Aanaalum cashless marukkappattadhu. IRDAI vidhi padhi, network hospital-il cashless tara vendum.",
+    "escalation_path": "GRO → IRDAI Bima Bharosa → Insurance Ombudsman"
+  },
+  {
+    "rule_id": "waiting_period_miscalculation",
+    "rule_name": "Waiting Period Miscalculation on Renewed/Ported Policy",
+    "applicable_when": {
+      "policy_ported_or_renewed": true,
+      "rejection_reason_contains": ["waiting period", "initial waiting", "30-day waiting", "2-year waiting", "4-year waiting", "cooling period"]
+    },
+    "irdai_citation": "IRDAI Health Insurance Regulations — Portability and Migration Clauses. When a policy is ported from one insurer to another or renewed without a break, the waiting period already served with the previous insurer must be credited. The new insurer cannot restart waiting periods that were already completed under the previous policy.",
+    "argument_template": "The insured ported/renewed their health insurance policy from {previous_insurer} to {insurer_name} on {port_date}. The original policy was held continuously since {original_start_year}, meaning {waiting_years} years of waiting period have already been served. As per IRDAI Portability and Migration regulations, the new insurer must credit the waiting period served under the previous policy. The rejection citing '{rejection_clause}' incorrectly restarts the waiting period and is therefore in violation of IRDAI guidelines. The insured requests reversal of the rejection and settlement of Claim No. {claim_reference}.",
+    "plain_explanation_hi": "Aapne apni policy {previous_insurer} se {insurer_name} mein port ki thi. Pehle ki company ke saath aap {waiting_years} saal se the. IRDAI ke niyam ke mutabik, nayi company ko purani waiting period count karni chahiye — dobara shuru nahi kar sakti.",
+    "plain_explanation_ta": "Neengal ungal policy-ai {previous_insurer}-il irundhu {insurer_name}-ku port seidheergal. IRDAI vidhi padhi, puthiya company pazhaya waiting period-ai kanakkil edukka vendum — pudhudhaaaga thodanga mudiyaadhu.",
+    "escalation_path": "GRO → Insurance Ombudsman"
+  }
+]

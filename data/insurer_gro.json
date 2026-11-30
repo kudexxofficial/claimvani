@@ -1,0 +1,164 @@
+{
+  "insurers": [
+    {
+      "name": "Star Health and Allied Insurance Co. Ltd.",
+      "short_names": ["star health", "star", "starhealth"],
+      "gro_email": "gro@starhealth.in",
+      "gro_address": "Grievance Redressal Officer, Star Health and Allied Insurance Co. Ltd., No.1, New Tank Street, Valluvar Kottam High Road, Nungambakkam, Chennai - 600034",
+      "toll_free": "1800-425-2255",
+      "ombudsman_jurisdiction": "Chennai"
+    },
+    {
+      "name": "HDFC Ergo General Insurance Co. Ltd.",
+      "short_names": ["hdfc ergo", "hdfc", "hdfcergo"],
+      "gro_email": "gro@hdfcergo.com",
+      "gro_address": "Grievance Redressal Officer, HDFC Ergo General Insurance Co. Ltd., 1st Floor, HDFC House, 165-166, Backbay Reclamation, H.T. Parekh Marg, Churchgate, Mumbai - 400020",
+      "toll_free": "1800-2700-700",
+      "ombudsman_jurisdiction": "Mumbai"
+    },
+    {
+      "name": "ICICI Lombard General Insurance Co. Ltd.",
+      "short_names": ["icici lombard", "icici", "icicilombard"],
+      "gro_email": "customersupport@icicilombard.com",
+      "gro_address": "Grievance Redressal Officer, ICICI Lombard General Insurance Co. Ltd., ICICI Lombard House, 414, Veer Savarkar Marg, Prabhadevi, Mumbai - 400025",
+      "toll_free": "1800-2666",
+      "ombudsman_jurisdiction": "Mumbai"
+    },
+    {
+      "name": "Bajaj Allianz General Insurance Co. Ltd.",
+      "short_names": ["bajaj allianz", "bajaj", "bajajallianz"],
+      "gro_email": "gro@bajajallianz.co.in",
+      "gro_address": "Grievance Redressal Officer, Bajaj Allianz General Insurance Co. Ltd., Bajaj Allianz House, Airport Road, Yerawada, Pune - 411006",
+      "toll_free": "1800-209-5858",
+      "ombudsman_jurisdiction": "Pune"
+    },
+    {
+      "name": "New India Assurance Co. Ltd.",
+      "short_names": ["new india", "new india assurance", "newindia"],
+      "gro_email": "gro@newindia.co.in",
+      "gro_address": "Grievance Redressal Officer, New India Assurance Co. Ltd., 87, Mahatma Gandhi Road, Fort, Mumbai - 400001",
+      "toll_free": "1800-209-1415",
+      "ombudsman_jurisdiction": "Mumbai"
+    },
+    {
+      "name": "National Insurance Co. Ltd.",
+      "short_names": ["national insurance", "national", "nicl"],
+      "gro_email": "griho@nic.co.in",
+      "gro_address": "Customer Relationship Management (CRM) Department, National Insurance Co. Ltd., Head Office, Premises No. 18-0374, Plot No. CBD-81, New Town, Rajarhat, Kolkata - 700156",
+      "toll_free": "1800-345-0330",
+      "ombudsman_jurisdiction": "Kolkata"
+    },
+    {
+      "name": "United India Insurance Co. Ltd.",
+      "short_names": ["united india", "uiic", "united"],
+      "gro_email": "cmd@uiic.co.in",
+      "gro_address": "Grievance Redressal Officer, United India Insurance Co. Ltd., 24, Whites Road, Chennai - 600014",
+      "toll_free": "1800-425-3333",
+      "ombudsman_jurisdiction": "Chennai"
+    },
+    {
+      "name": "Oriental Insurance Co. Ltd.",
+      "short_names": ["oriental", "oriental insurance", "oicl"],
+      "gro_email": "gro@orientalinsurance.co.in",
+      "gro_address": "Grievance Redressal Officer, Oriental Insurance Co. Ltd., A-25/27, Asaf Ali Road, New Delhi - 110002",
+      "toll_free": "1800-118-485",
+      "ombudsman_jurisdiction": "Delhi"
+    },
+    {
+      "name": "SBI General Insurance Co. Ltd.",
+      "short_names": ["sbi general", "sbi", "sbigeneral"],
+      "gro_email": "gro@sbigeneral.in",
+      "gro_address": "Grievance Redressal Officer, SBI General Insurance Co. Ltd., Natraj, 301, Junction of WEH and SV Road, Andheri (W), Mumbai - 400053",
+      "toll_free": "1800-102-1111",
+      "ombudsman_jurisdiction": "Mumbai"
+    },
+    {
+      "name": "Tata AIG General Insurance Co. Ltd.",
+      "short_names": ["tata aig", "tata", "tataaig"],
+      "gro_email": "customersupport@tataaig.com",
+      "gro_address": "Grievance Redressal Officer, Tata AIG General Insurance Co. Ltd., Peninsula Business Park, Tower A, 15th Floor, GK Marg, Lower Parel, Mumbai - 400013",
+      "toll_free": "1800-266-7780",
+      "ombudsman_jurisdiction": "Mumbai"
+    },
+    {
+      "name": "Niva Bupa Health Insurance Co. Ltd.",
+      "short_names": ["niva bupa", "max bupa", "nivabupa", "maxbupa"],
+      "gro_email": "gro@nivabupa.com",
+      "gro_address": "Grievance Redressal Officer, Niva Bupa Health Insurance Co. Ltd., 11th Floor, Tower A, Unitech Business Zone, Nirvana Country, Sector 50, Gurugram - 122018",
+      "toll_free": "1800-200-6680",
+      "ombudsman_jurisdiction": "Chandigarh"
+    },
+    {
+      "name": "Care Health Insurance Ltd.",
+      "short_names": ["care health", "care", "religare health", "carehealth"],
+      "gro_email": "gro@careinsurance.com",
+      "gro_address": "Grievance Redressal Officer, Care Health Insurance Ltd., SCO 1-5, 3rd Floor, Sector 17-A, Chandigarh - 160017",
+      "toll_free": "1800-102-4488",
+      "ombudsman_jurisdiction": "Chandigarh"
+    },
+    {
+      "name": "Aditya Birla Health Insurance Co. Ltd.",
+      "short_names": ["aditya birla", "aditya birla health", "abhi"],
+      "gro_email": "gro.healthinsurance@adityabirlacapital.com",
+      "gro_address": "Grievance Redressal Officer, Aditya Birla Health Insurance Co. Ltd., 10th Floor, R-Tech Park, Nirlon Compound, Goregaon (E), Mumbai - 400063",
+      "toll_free": "1800-270-7000",
+      "ombudsman_jurisdiction": "Mumbai"
+    },
+    {
+      "name": "Manipal Cigna Health Insurance Co. Ltd.",
+      "short_names": ["manipal cigna", "cigna", "manipalcigna"],
+      "gro_email": "gro@manipalcigna.com",
+      "gro_address": "Grievance Redressal Officer, ManipalCigna Health Insurance Co. Ltd., 401-402, 4th Floor, Fairmont, Hiranandani Business Park, Powai, Mumbai - 400076",
+      "toll_free": "1800-200-3344",
+      "ombudsman_jurisdiction": "Mumbai"
+    },
+    {
+      "name": "Cholamandalam MS General Insurance Co. Ltd.",
+      "short_names": ["chola ms", "cholamandalam", "cholams"],
+      "gro_email": "gro@cholams.murugappa.com",
+      "gro_address": "Grievance Redressal Officer, Cholamandalam MS General Insurance Co. Ltd., 2nd Floor, Dare House, 234, N.S.C. Bose Road, Chennai - 600001",
+      "toll_free": "1800-200-5544",
+      "ombudsman_jurisdiction": "Chennai"
+    },
+    {
+      "name": "Reliance General Insurance Co. Ltd.",
+      "short_names": ["reliance general", "reliance", "reliancegeneral"],
+      "gro_email": "rgicl.grievance@relianceada.com",
+      "gro_address": "Grievance Redressal Officer, Reliance General Insurance Co. Ltd., 570, Rectifier House, Naigaum Cross Road, Wadala (W), Mumbai - 400031",
+      "toll_free": "1800-102-3012",
+      "ombudsman_jurisdiction": "Mumbai"
+    },
+    {
+      "name": "Future Generali India Insurance Co. Ltd.",
+      "short_names": ["future generali", "futuregenerali"],
+      "gro_email": "gro@futuregenerali.in",
+      "gro_address": "Grievance Redressal Officer, Future Generali India Insurance Co. Ltd., Indiabulls Finance Centre, Tower 3, 6th Floor, Senapati Bapat Marg, Elphinstone (W), Mumbai - 400013",
+      "toll_free": "1800-220-233",
+      "ombudsman_jurisdiction": "Mumbai"
+    },
+    {
+      "name": "Kotak Mahindra General Insurance Co. Ltd.",
+      "short_names": ["kotak", "kotak general", "kotak mahindra"],
+      "gro_email": "gro@kotakgi.com",
+      "gro_address": "Grievance Redressal Officer, Kotak Mahindra General Insurance Co. Ltd., 6th Floor, Kotak Infiniti, Building No. 21, Infinity Park, General A.K. Vaidya Marg, Malad (E), Mumbai - 400097",
+      "toll_free": "1800-209-5600",
+      "ombudsman_jurisdiction": "Mumbai"
+    },
+    {
+      "name": "Liberty General Insurance Co. Ltd.",
+      "short_names": ["liberty", "liberty general"],
+      "gro_email": "gro@libertyinsurance.in",
+      "gro_address": "Grievance Redressal Officer, Liberty General Insurance Ltd., 10th Floor, Tower A, Peninsula Business Park, Ganpatrao Kadam Marg, Lower Parel, Mumbai - 400013",
+      "toll_free": "1800-266-5844",
+      "ombudsman_jurisdiction": "Mumbai"
+    },
+    {
+      "name": "Iffco Tokio General Insurance Co. Ltd.",
+      "short_names": ["iffco tokio", "iffco", "iffcotokio"],
+      "gro_email": "gro@iffcotokio.co.in",
+      "gro_address": "Grievance Redressal Officer, Iffco Tokio General Insurance Co. Ltd., IFFCO Tower, Plot No. 3, Sector 29, Gurugram - 122001",
+      "toll_free": "1800-103-5499",
+      "ombudsman_jurisdiction": "Chandigarh"
+    }
+  ]
+}
