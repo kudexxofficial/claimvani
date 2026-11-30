@@ -151,13 +151,14 @@ def _offline_analyze_case(transcript_text: str, doc_data: dict) -> dict:
     if "nahi kiya" in text_lower or "no gro" in text_lower:
         prior_gro = False
 
+    # Fallback defaults in English (localized later if needed)
     gap_qs = []
     if prior_gro is None:
-        gap_qs.append("Kya aapne company ke Grievance Officer (GRO) ko pehle email bheja hai?")
+        gap_qs.append("Have you already emailed the insurer's Grievance Redressal Officer (GRO)?")
     if days_since is None:
-        gap_qs.append("Rejection letter aaye kitne din ho gaye?")
+        gap_qs.append("How many days ago did you receive the rejection letter?")
     if "break" not in text_lower:
-        gap_qs.append("Kya policy mein kabhi koi break aaya tha?")
+        gap_qs.append("Was there ever a break or lapse in your policy renewals?")
 
     return {
         "insurer_name": insurer["name"] if insurer else (doc_data.get("insurer_name") or "Insurance Company"),
@@ -175,7 +176,7 @@ def _offline_analyze_case(transcript_text: str, doc_data: dict) -> dict:
         "confidence": "high" if rule_ids else "medium",
         "mismatch_flags": mismatch_flags,
         "missing_info": [],
-        "gap_finder_questions_hi": gap_qs[:3],
+        "gap_finder_questions": gap_qs[:3],
         "prior_gro_complaint": prior_gro,
         "days_since_rejection": days_since,
         "offline_fallback": True,
@@ -222,9 +223,9 @@ Return ONLY valid JSON:
   "applicable_rule_ids": ["List of matching rule_ids from IRDAI rules"],
   "insurer_is_wrong": true,
   "confidence": "high | medium | low",
-  "mismatch_flags": ["Flag in Hindi if voice_amount != doc_amount or timeline contradicts, else empty list"],
+  "mismatch_flags": ["Flag in plain English if voice_amount != doc_amount or timeline contradicts, else empty list"],
   "missing_info": ["Key information still needed"],
-  "gap_finder_questions_hi": ["1-3 short follow-up questions in Hindi if GRO status / days / break is unknown"],
+  "gap_finder_questions": ["1-3 short follow-up questions in English if GRO status / days / break is unknown"],
   "prior_gro_complaint": null,
   "days_since_rejection": null
 }}
@@ -449,23 +450,137 @@ Address the user as "आप" (e.g., "हमने आपके लिए ... क
     )
 
 
+DEFAULT_QUESTIONS_BY_LANG = {
+    "en": [
+        "Have you already emailed the insurer's Grievance Redressal Officer (GRO)?",
+        "How many days ago did you receive the rejection letter?",
+        "Was there ever a break or lapse in your policy renewals?",
+    ],
+    "hi": [
+        "क्या आपने कंपनी के Grievance Officer (GRO) को पहले ईमेल भेजा है?",
+        "रिजेक्शन लेटर आए कितने दिन हो गए?",
+        "क्या पॉलिसी में कभी कोई ब्रेक आया था?",
+    ],
+    "ta": [
+        "நீங்கள் ஏற்கனவே நிறுவனத்தின் Grievance Officer (GRO)-க்கு மின்னஞ்சல் அனுப்பியுள்ளீர்களா?",
+        "நிராகரிப்பு கடிதம் வந்து எத்தனை நாட்கள் ஆகின்றன?",
+        "உங்கள் பாலிசியில் எப்போதாவது இடைவெளி இருந்ததா?",
+    ],
+    "te": [
+        "మీరు ఇప్పటికే కంపెనీ Grievance Officer (GRO)కు ఇమెయిల్ పంపారా?",
+        "రిజెక్షన్ లెటర్ వచ్చి ఎన్ని రోజులైంది?",
+        "పాలసీలో ఎప్పుడైనా బ్రేక్ లేదా గ్యాప్ వచ్చిందా?",
+    ],
+    "mr": [
+        "तुम्ही कंपनीच्या Grievance Officer (GRO) ला आधीच ईमेल पाठवला आहे का?",
+        "रिजेक्शन लेटर येऊन किती दिवस झाले?",
+        "तुमच्या पॉलिसीमध्ये कधी खंड पडला होता का?",
+    ],
+    "gu": [
+        "શું તમે કંપનીના Grievance Officer (GRO) ને પહેલેથી ઈમેલ મોકલ્યો છે?",
+        "રિજેક્શન લેટર આવ્યાને કેટલા દિવસ થયા?",
+        "શું તમારી પોલિसीમાં ક્યારેય કોઈ બ્રેક આવ્યો હતો?",
+    ],
+    "bn": [
+        "আপনি কি আগে কোম্পানির Grievance Officer (GRO)-কে ইমেল পাঠিয়েছেন?",
+        "রিজেকশন লেটার পাওয়ার পর কত দিন হয়েছে?",
+        "আপনার পলিসিতে কি কখনো কোনো ব্রেক বা গ্যাপ ছিল?",
+    ],
+    "kn": [
+        "ನೀವು ಈಗಾಗಲೇ ಕಂಪನಿಯ Grievance Officer (GRO) ಗೆ ಇಮೇಲ್ ಕಳುಹಿಸಿದ್ದೀರಾ?",
+        "ತಿರಸ್ಕಾರ ಪತ್ರ ಬಂದು ಎಷ್ಟು ದಿನಗಳಾಗಿವೆ?",
+        "ನಿಮ್ಮ ಪಾಲಿಸಿಯಲ್ಲಿ ಎಂದಾದರೂ ಬ್ರೇಕ್ ಅಥವಾ ಅಂತರವಿತ್ತೇ?",
+    ],
+}
+
+
+def get_localized_questions(questions_en: list[str], language: str = "hi") -> list[str]:
+    """Return up to 3 Gap-Finder questions localized to the selected voice language."""
+    if language == "en":
+        return (questions_en or DEFAULT_QUESTIONS_BY_LANG["en"])[:3]
+    if not questions_en:
+        return DEFAULT_QUESTIONS_BY_LANG.get(language, DEFAULT_QUESTIONS_BY_LANG["hi"])[:3]
+
+    # If they match standard questions or no LLM key, use verified native translations
+    lang_name = {
+        "hi": "Hindi", "ta": "Tamil", "te": "Telugu", "mr": "Marathi",
+        "gu": "Gujarati", "bn": "Bengali", "kn": "Kannada",
+    }.get(language)
+    if not lang_name or not _has_any_llm_key():
+        return DEFAULT_QUESTIONS_BY_LANG.get(language, questions_en)[:3]
+
+    try:
+        prompt = (
+            f"Translate these short questions into natural spoken {lang_name} (native script). "
+            f"Keep insurance terms like GRO or policy clear. Return ONLY a JSON array of strings.\n\n"
+            f"{json.dumps(questions_en[:3])}"
+        )
+        raw = _llm_generate(prompt, temperature=0.2, max_tokens=800, json_mode=False)
+        start, end = raw.find("["), raw.rfind("]")
+        if start != -1 and end > start:
+            parsed = json.loads(raw[start : end + 1])
+            if isinstance(parsed, list) and parsed:
+                return [str(q) for q in parsed[:3]]
+    except Exception:
+        pass
+    return DEFAULT_QUESTIONS_BY_LANG.get(language, DEFAULT_QUESTIONS_BY_LANG["en"])[:3]
+
+
 def generate_insurer_mistake_explanation(analysis: dict, language: str = "hi") -> str:
-    """Generate the 'Insurer Ki Galti' card content in user's language."""
+    """Generate the 'Where the Insurer Went Wrong' card in English + selected voice language."""
     matched = analysis.get("matched_rules") or []
     if not matched:
-        if language == "en":
-            return "We checked — no specific IRDAI rule violation was automatically matched, or your policy may still be under the moratorium window. We have prepared a factual GRO appeal requesting a transparent review."
-        return "Humne check kiya — is case mein seedha IRDAI rule violation match nahi hua (ya policy abhi 5 saal se kam purani hai). Phir bhi humne disclosure aur factual review ke liye GRO appeal taiyar ki hai."
+        en_msg = (
+            "No automatic IRDAI rule violation matched (or the policy is under the 5-year moratorium period). "
+            "We have still prepared a factual GRO appeal requesting a transparent review."
+        )
+        if language == "en" or not _has_any_llm_key():
+            return en_msg
+        lang_name = {
+            "hi": "Hindi", "ta": "Tamil", "te": "Telugu", "mr": "Marathi",
+            "gu": "Gujarati", "bn": "Bengali", "kn": "Kannada",
+        }.get(language, "Hindi")
+        try:
+            return _llm_generate(
+                f"Translate this clearly into natural spoken {lang_name} (native script, 2 sentences): {en_msg}",
+                temperature=0.2,
+                max_tokens=500,
+            )
+        except Exception:
+            return en_msg
 
     rule = matched[0]
+    if language == "en":
+        return rule.get("irdai_citation") or rule.get("rule_name", "")
+
     lang_key = f"plain_explanation_{language}"
-    explanation = rule.get(lang_key) or rule.get("plain_explanation_hi") or rule.get("rule_name", "")
+    explanation = rule.get(lang_key)
+
+    if not explanation:
+        # Translate Hindi/citation into the selected regional language
+        base_en = rule.get("irdai_citation") or rule.get("rule_name", "")
+        lang_name = {
+            "hi": "Hindi", "ta": "Tamil", "te": "Telugu", "mr": "Marathi",
+            "gu": "Gujarati", "bn": "Bengali", "kn": "Kannada",
+        }.get(language, "Hindi")
+        if _has_any_llm_key():
+            try:
+                explanation = _llm_generate(
+                    f"Explain this IRDAI insurance rule simply in 2-3 sentences of natural spoken {lang_name} (native script) "
+                    f"for a policyholder whose policy is {analysis.get('policy_years') or 'several'} years old:\n{base_en}",
+                    temperature=0.3,
+                    max_tokens=600,
+                )
+            except Exception:
+                explanation = rule.get("plain_explanation_hi") or base_en
+        else:
+            explanation = rule.get("plain_explanation_hi") or base_en
 
     replacements = {
         "{policy_years}": str(analysis.get("policy_years") or "X"),
         "{days_elapsed}": str(analysis.get("days_since_rejection") or "15+"),
-        "{deduction_amount}": str(analysis.get("deduction_amount") or "kuch"),
-        "{previous_insurer}": str(analysis.get("previous_insurer") or "purani company"),
+        "{deduction_amount}": str(analysis.get("deduction_amount") or "some"),
+        "{previous_insurer}": str(analysis.get("previous_insurer") or "previous insurer"),
         "{waiting_years}": str(analysis.get("waiting_years") or "X"),
     }
     for ph, val in replacements.items():
