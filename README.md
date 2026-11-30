@@ -57,6 +57,15 @@ Most policyholders in Tier-2/3 cities and stressed families cannot write formal 
 
 ---
 
+## Run with Docker (One Command, No `.env` Required)
+
+```bash
+docker compose up --build
+```
+Then open **http://localhost:8501**. The app starts cleanly without API keys (all 3 built-in Demo Cases, IRDAI rule matching, appeal PDF generation, and regional voice playback work out of the box). For live voice transcription and photo OCR, optionally pass `GROQ_API_KEY` via `.env` or environment variables.
+
+---
+
 ## Run Locally
 
 ```bash

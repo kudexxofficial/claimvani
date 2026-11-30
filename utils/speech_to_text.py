@@ -104,7 +104,7 @@ def transcribe_audio(audio_bytes: bytes, filename: str = "recording.wav") -> dic
         )
         return {"text": resp.text.strip(), "language": "hi", "low_confidence_segments": []}
 
-    raise RuntimeError("No valid GROQ_API_KEY or GEMINI_API_KEY found in .env")
+    raise RuntimeError("API key not set: Add GROQ_API_KEY (or GEMINI_API_KEY) to use live voice transcription, or try a Demo Case on the home screen.")
 
 
 def get_language_name(code: str) -> str:

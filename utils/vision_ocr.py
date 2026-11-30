@@ -146,7 +146,7 @@ def extract_from_image(image_bytes: bytes, mime_type: str = "image/jpeg") -> dic
         )
         return _parse_json_response(comp.choices[0].message.content)
 
-    raise RuntimeError("No valid GEMINI_API_KEY or GROQ_API_KEY found in .env")
+    raise RuntimeError("API key not set: Add GROQ_API_KEY (or GEMINI_API_KEY) to use live letter OCR, or try a Demo Case on the home screen.")
 
 
 def get_mime_type(filename: str) -> str:
